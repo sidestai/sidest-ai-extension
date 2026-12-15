@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "responseHeaders": [
+        { "header": "x-frame-options", "operation": "remove" },
+        { "header": "x-webkit-csp", "operation": "remove" },
+        { "header": "content-security-policy", "operation": "remove" },
+        { "header": "content-security-policy-report-only", "operation": "remove" }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "chatgpt.com",
+        "openai.com",
+        "deepseek.com",
+        "chat.deepseek.com",
+        "kimi.moonshot.cn",
+        "kimi.com",
+        "tongyi.aliyun.com",
+        "doubao.com",
+        "www.doubao.com",
+        "gemini.google.com",
+        "claude.ai",
+        "chatglm.cn",
+        "yiyan.baidu.com"
+      ],
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  }
+]

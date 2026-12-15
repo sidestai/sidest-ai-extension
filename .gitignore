@@ -1,0 +1,7 @@
+# Browser-generated declarativeNetRequest indexed ruleset cache
+_metadata/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

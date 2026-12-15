@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Sidest AI@Right",
+  "short_name": "Sidest AI@Right",
+  "version": "1.0.0",
+  "description": "右侧 AI 侧边栏（ChatGPT / DeepSeek / Kimi 等），复用浏览器登录态；网页输入框右键一键送到侧边栏 AI。",
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "webNavigation",
+    "declarativeNetRequest",
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://*.openai.com/*",
+    "https://chat.deepseek.com/*",
+    "https://*.deepseek.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://*.kimi.com/*",
+    "https://tongyi.aliyun.com/*",
+    "https://*.doubao.com/*",
+    "https://gemini.google.com/*",
+    "https://claude.ai/*",
+    "https://*.claude.ai/*",
+    "https://chatglm.cn/*",
+    "https://*.chatglm.cn/*",
+    "https://yiyan.baidu.com/*"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开 Sidest AI@Right"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page-capture.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["ai-inject.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "allow-iframe",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

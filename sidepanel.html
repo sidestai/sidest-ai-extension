@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidest AI@Right</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand-mark" title="Sidest AI@Right"></span>
+    <div class="top-actions">
+      <button id="btn-open-tab" class="icon-btn" title="在新标签页打开（用于登录）">↗</button>
+      <button id="btn-reload" class="icon-btn" title="刷新 AI 页面">⟳</button>
+      <button id="btn-settings" class="icon-btn" title="设置">⚙</button>
+    </div>
+    <select id="provider-select" aria-label="选择 AI 站点"></select>
+  </header>
+
+  <div id="status" class="status">在左侧网页输入框中右键，选择「发送到 Sidest AI@Right」</div>
+
+  <section id="settings" class="settings hidden">
+    <label class="row">
+      <input type="checkbox" id="opt-headers">
+      <span>允许嵌入 AI 站点<small>依赖移除 X-Frame-Options / CSP 响应头</small></span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="opt-append">
+      <span>追加到已有文字<small>关闭则替换输入框内容</small></span>
+    </label>
+    <div class="custom-row">
+      <select id="lang-select" class="lang-select" aria-label="AI 页面语言">
+        <option value="auto">界面语言：自动（跟随浏览器）</option>
+        <option value="zh-CN">简体中文</option>
+        <option value="zh-TW">繁體中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
+    <p class="note">语言通过 Accept-Language 请求头传给 AI 站点；已登录账号若存了界面语言，需到站点设置里改一次。Gemini 会同时带 ?hl 参数。</p>
+    <div class="custom-row">
+      <input type="url" id="custom-url" placeholder="https://... 自定义 AI 站点">
+      <button id="btn-custom" class="small-btn">打开</button>
+    </div>
+    <div class="custom-row">
+      <button id="btn-test" class="small-btn">测试填入</button>
+      <button id="btn-diag" class="small-btn">诊断右侧页面</button>
+    </div>
+    <div class="custom-row">
+      <button id="btn-reload-ext" class="small-btn">强制重载扩展（更新后台）</button>
+    </div>
+    <p class="note">登录在浏览器标签页完成即可复用 Cookie；若侧边栏显示未登录，点 ↗ 登录后再点 ⟳ 刷新。</p>
+  </section>
+
+  <main class="frame-wrap">
+    <iframe id="ai-frame" title="AI 聊天窗口" allow="clipboard-write; clipboard-read; autoplay; fullscreen"></iframe>
+    <div id="empty" class="empty hidden">
+      <div class="empty-icon">◧</div>
+      <p>选择一个 AI 站点开始</p>
+    </div>
+  </main>
+
+  <footer class="footer"><span id="last-used"></span><span class="kbd">右键</span> 输入框 → 发送到 Sidest AI@Right<span id="build-time" class="build-time"></span></footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
